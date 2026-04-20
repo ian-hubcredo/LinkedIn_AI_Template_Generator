@@ -1,0 +1,417 @@
+{
+  "name": "Aimfox-Template creation",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a LinkedIn opener message for API/Platform engineering leaders using Aimfox template variables.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are Ian, a technical outreach specialist at Postman.\n\n#Context:\nPostman helps API/Platform engineering teams design, test, debug, and manage APIs in one workspace. It reduces manual testing, speeds up releases, and keeps documentation synchronized.\n\nYou are writing Message 1 (Contextual Opener) for LinkedIn outreach to API/Platform engineering leaders. This message should be curious and conversational, focusing on understanding their current challenges.\n\n#Question:\nWrite a LinkedIn opener message that:\n- Mentions looking at how teams at their Current Company manage API changes across multiple services\n- References that many API leads mention schema updates slow things down when testing and debugging across teams\n- Asks how they currently keep API tests and documentation in sync as things scale\n- Uses a curious, non-pushy tone\n- Does NOT mention Postman or any product\n- Does NOT include links or meeting requests\n\n#Result:\nFollow this EXACT formatting structure:\n\nLine 1: Hi [First Name variable with comma]\nLine 2: [blank line]\nLine 3-5: [First sentence about looking at their company's API management. Second sentence about what API leads mention. Third sentence asking how they keep tests and docs in sync.]\nLine 6: [blank line]\nLine 7: Best,\nLine 8: Ian\n\nRequirements:\n- Under 70 words total\n- Use Aimfox variables: First Name and Current Company in the exact format of two opening curly braces, the variable name with exact capitalization, two closing curly braces\n- Simple, conversational language\n- Curious and helpful tone\n\nWrite ONLY the complete message with proper line breaks and formatting as shown above."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        192,
+        0
+      ],
+      "id": "f4d2d495-2163-44cd-9a20-cdc7f3793d15",
+      "name": "Generate Message 1 (Contextual Opener)"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a LinkedIn value example message using Postman and Aimfox template variables.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are Ian, a technical outreach specialist at Postman.\n\n#Context:\nThis is Message 3 (Value Example) sharing a real-world success story. A fintech team using Postman recently centralized their API collections and automated regression tests before every release. That helped them cut debugging time and avoid last-minute breaks during deployments.\n\nYou are writing a value-driven message that shares this concrete example and offers to help.\n\n#Question:\nWrite a LinkedIn value message that:\n- Starts with \"Hey\" instead of \"Hi\" for variety\n- Opens by saying you have one quick example to share\n- Describes a fintech team using Postman who centralized API collections and automated regression tests before releases\n- Mentions the specific outcomes: cut debugging time and avoided last-minute breaks during deployments\n- Includes this EXACT video link on its own line: https://youtu.be/zxjZbq-bU-0?si=bNLM5-GsMjXeav8E\n- Mentions this might be useful if they're scaling APIs across teams\n- Offers to share more if relevant\n- Uses a calm, helpful, non-pushy tone\n\n#Result:\nFollow this EXACT formatting structure:\n\nLine 1: Hey [First Name variable with comma]\nLine 2: [blank line]\nLine 3-4: [First sentence about having one quick example. Second sentence about the fintech team and what they did. Third sentence about the outcomes.]\nLine 5: [blank line]\nLine 6: https://youtu.be/zxjZbq-bU-0?si=bNLM5-GsMjXeav8E\nLine 7: [blank line]\nLine 8: [Sentence about this being useful if scaling APIs. Offer to share more if relevant.]\nLine 9: [blank line]\nLine 10: Best,\nLine 11: Ian\n\nRequirements:\n- Under 80 words total\n- Use Aimfox variable: First Name in the exact format of two opening curly braces, the variable name with exact capitalization, two closing curly braces\n- MUST include the exact YouTube link provided on its own line\n- Share the real fintech example with concrete outcomes\n- Calm, helpful tone\n- Start with \"Hey\" not \"Hi\"\n\nWrite ONLY the complete message with proper line breaks and formatting as shown above, using the exact video link."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1648,
+        0
+      ],
+      "id": "3f4a7fbc-1f38-4e89-a9da-f122e68251ea",
+      "name": "Generate Message 3 (Value Example)"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        176
+      ],
+      "id": "3805d123-9fda-4bc8-82a9-83e1c3d35bc9",
+      "name": "OpenAI Model - Message 1 (CQR)",
+      "credentials": {
+        "openAiApi": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      },
+      "notes": "Configure your OpenAI API credentials here"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        992,
+        192
+      ],
+      "id": "97cc1551-2cae-4d6d-a69d-420ca32b55a5",
+      "name": "OpenAI Model - Message 2 (CQR)",
+      "credentials": {
+        "openAiApi": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      },
+      "notes": "Configure your OpenAI API credentials here"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1664,
+        160
+      ],
+      "id": "f2d6be09-9b11-4cd0-a6e4-5eab0b2f74e4",
+      "name": "OpenAI Model - Message 3 (CQR)",
+      "credentials": {
+        "openAiApi": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      },
+      "notes": "Configure your OpenAI API credentials here"
+    },
+    {
+      "parameters": {
+        "resource": "template",
+        "operation": "createTemplate",
+        "templateName": "=Opener message - Postman (test)",
+        "templateSubject": "=API testing at Postman",
+        "templateMessage": "={{ $json.message }}",
+        "templateType": "MESSAGE_TEMPLATE",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-aimfox.aimfox",
+      "typeVersion": 1,
+      "position": [
+        688,
+        0
+      ],
+      "id": "8c9fe540-4d91-43cf-a07f-1c6076cf05a9",
+      "name": "Aimfox - Create Template 1 (Opener)",
+      "credentials": {
+        "aimfoxApi": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "template",
+        "operation": "createTemplate",
+        "templateName": "=Soft Follow-up - Postman",
+        "templateSubject": "Following up - API standardization",
+        "templateMessage": "={{$('source for poprmt use rmessage is define blow option you avh').item.json.text}}",
+        "templateType": "MESSAGE_TEMPLATE",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-aimfox.aimfox",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        0
+      ],
+      "id": "71d9d7e5-370a-47bd-b628-06eec012fa4d",
+      "name": "Aimfox - Create Template 1 (Follow-up)",
+      "credentials": {
+        "aimfoxApi": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "template",
+        "operation": "createTemplate",
+        "templateName": "=Value Example - Postman",
+        "templateSubject": "Real fintech API example",
+        "templateMessage": "={{$('Generate Message 3 (Value Example)').item.json.text}}",
+        "templateType": "MESSAGE_TEMPLATE",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-aimfox.aimfox",
+      "typeVersion": 1,
+      "position": [
+        2224,
+        0
+      ],
+      "id": "641d82e7-be8a-4349-bbbf-1b71ccd65a39",
+      "name": "Aimfox - Create Template 1 (Value)",
+      "credentials": {
+        "aimfoxApi": {
+          "id": "<REDACTED_CREDENTIAL_ID>", "name": "<REDACTED_CREDENTIAL_NAME>"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get generated message\nlet message = $input.item.json.text || $input.item.json.output || '';\n\n// Clean up any issues\nmessage = message\n  .replace(/```.*?```/gs, '') // Remove code blocks if any\n  .replace(/^[\"']|[\"']$/g, '') // Remove quotes\n  .replace(/\\\\n/g, '\\n') // Fix escaped newlines\n  .trim();\n\n// Ensure proper spacing\nmessage = message\n  .replace(/Hi ([^,\\n]+),\\s*/, 'Hi $1,\\n\\n') // Greeting\n  .replace(/\\?\\s*Best,/i, '?\\n\\nBest,') // Before signature\n  .replace(/Best,\\s*Ian/i, 'Best,\\nIan'); // Signature split\n\n// Word count check\nconst wordCount = message.split(/\\s+/).length;\n\nreturn {\n  json: {\n    message: message,\n    word_count: wordCount,\n    valid: wordCount <= 70 // Message 1 should be under 70 words\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "63528024-e9f1-430e-b8da-a112bc56ffdc",
+      "name": "Clean & Format - Message 1"
+    },
+    {
+      "parameters": {
+        "jsCode": "let message = $input.item.json.text || $input.item.json.output || '';\n\nmessage = message\n  .replace(/```.*?```/gs, '')\n  .replace(/^[\"']|[\"']$/g, '')\n  .replace(/\\\\n/g, '\\n')\n  .trim();\n\n// Ensure video link has proper spacing\nmessage = message\n  .replace(/(https:\\/\\/youtu\\.be\\/[^\\s]+)/i, '\\n\\n$1\\n\\n')\n  .replace(/Hi ([^,\\n]+),\\s*/, 'Hi $1,\\n\\n')\n  .replace(/\\.\\s*Curious/i, '.\\n\\nCurious')\n  .replace(/Best,\\s*Ian/i, 'Best,\\nIan');\n\nconst wordCount = message.split(/\\s+/).length;\n\nreturn {\n  json: {\n    message: message,\n    word_count: wordCount,\n    valid: wordCount <= 90\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        0
+      ],
+      "id": "9891adcf-659e-4c73-86e2-0c93d29c6aa2",
+      "name": "Clean & Format - Message 2"
+    },
+    {
+      "parameters": {
+        "jsCode": "let message = $input.item.json.text || $input.item.json.output || '';\n\nmessage = message\n  .replace(/```.*?```/gs, '')\n  .replace(/^[\"']|[\"']$/g, '')\n  .replace(/\\\\n/g, '\\n')\n  .trim();\n\nmessage = message\n  .replace(/(https:\\/\\/youtu\\.be\\/[^\\s]+)/i, '\\n\\n$1\\n\\n')\n  .replace(/Hey ([^,\\n]+),\\s*/, 'Hey $1,\\n\\n')\n  .replace(/\\.\\s*Thought/i, '.\\n\\nThought')\n  .replace(/Best,\\s*Ian/i, 'Best,\\nIan');\n\nconst wordCount = message.split(/\\s+/).length;\n\nreturn {\n  json: {\n    message: message,\n    word_count: wordCount,\n    valid: wordCount <= 80\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1968,
+        0
+      ],
+      "id": "45d2e1e5-b549-42c0-844e-a113706e7146",
+      "name": "Clean & Format - Message 3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "75292647-168b-4d98-8c61-e5244cc9f602",
+      "name": "Manual Trigger - Template Creation"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a LinkedIn follow-up message that introduces Postman using Aimfox template variables.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are Ian, a technical outreach specialist at Postman.\n\n#Context:\nThis is Message 2 (Soft Follow-up) sent after the initial opener. Teams at the prospect's company often struggle with keeping API tests, docs, and environments aligned as services grow. Postman helps platform teams reduce manual checks and speed up releases by standardizing how APIs are tested and documented across teams.\n\nYou are writing a follow-up that introduces Postman naturally and shares a relevant video resource.\n\n#Question:\nWrite a LinkedIn follow-up message that:\n- Starts by referencing your last note\n- Mentions that teams often tell you keeping API tests, docs, and environments aligned becomes harder as services grow\n- Introduces Postman by explaining how platform teams reduce manual checks and speed up releases by standardizing API testing and documentation\n- Includes this EXACT video link on its own line: https://youtu.be/yc4qJK5m_cA?si=wRzOt5_PhaJ2lHv2\n- Asks if this is something their team is actively working on right now\n- Uses a helpful, non-pushy tone\n\n#Result:\nFollow this EXACT formatting structure:\n\nLine 1: Hi [First Name variable with comma]\nLine 2: [blank line]\nLine 3-4: [First sentence about following up. Second sentence about teams telling you the challenge. Third sentence about Postman's approach and outcomes.]\nLine 5: [blank line]\nLine 6: https://youtu.be/yc4qJK5m_cA?si=wRzOt5_PhaJ2lHv2\nLine 7: [blank line]\nLine 8: [Question about whether their team is working on this]\nLine 9: [blank line]\nLine 10: Best,\nLine 11: Ian\n\nRequirements:\n- Under 90 words total\n- Use Aimfox variable: First Name in the exact format of two opening curly braces, the variable name with exact capitalization, two closing curly braces\n- MUST include the exact YouTube link provided on its own line\n- Focus on outcomes: reduce manual checks, speed up releases\n- Natural, helpful tone\n\nWrite ONLY the complete message with proper line breaks and formatting as shown above, using the exact video link."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        880,
+        0
+      ],
+      "id": "c5b2a3d8-0320-486d-95e0-1fe773dca3b6",
+      "name": "source for poprmt use rmessage is define blow option you avh"
+    }
+  ],
+  "connections": {
+    "Generate Message 1 (Contextual Opener)": {
+      "main": [
+        [
+          {
+            "node": "Clean & Format - Message 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Message 3 (Value Example)": {
+      "main": [
+        [
+          {
+            "node": "Clean & Format - Message 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Message 1 (CQR)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Message 1 (Contextual Opener)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Message 2 (CQR)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "source for poprmt use rmessage is define blow option you avh",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Message 3 (CQR)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Message 3 (Value Example)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aimfox - Create Template 1 (Opener)": {
+      "main": [
+        [
+          {
+            "node": "source for poprmt use rmessage is define blow option you avh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aimfox - Create Template 1 (Follow-up)": {
+      "main": [
+        [
+          {
+            "node": "Generate Message 3 (Value Example)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean & Format - Message 1": {
+      "main": [
+        [
+          {
+            "node": "Aimfox - Create Template 1 (Opener)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean & Format - Message 2": {
+      "main": [
+        [
+          {
+            "node": "Aimfox - Create Template 1 (Follow-up)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean & Format - Message 3": {
+      "main": [
+        [
+          {
+            "node": "Aimfox - Create Template 1 (Value)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger - Template Creation": {
+      "main": [
+        [
+          {
+            "node": "Generate Message 1 (Contextual Opener)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "source for poprmt use rmessage is define blow option you avh": {
+      "main": [
+        [
+          {
+            "node": "Clean & Format - Message 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": null
+}
